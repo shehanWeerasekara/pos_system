@@ -56,8 +56,12 @@ public class BranchServiceImpl implements BranchService {
     }
 
     @Override
-    public BranchDto deleteBranch(Long id) {
-        return null;
+    public void deleteBranch(Long id) throws Exception {
+        Branch existing = branchRepository.findById(id).orElseThrow(
+                () -> new Exception("branch not found")
+        );
+
+        branchRepository.delete(existing);
     }
 
     @Override

@@ -10,7 +10,7 @@ public interface BranchService {
 
     BranchDto createBranch(BranchDto branchDto, User user) throws UserException;
     BranchDto updateBranch(Long id, BranchDto branchDto, User user) throws Exception;
-    BranchDto deleteBranch(Long id);
+    void deleteBranch(Long id) throws Exception;
     List<BranchDto> getAllBranchesByStoreId(Long storeId);
     BranchDto getBranchById(Long id);
 }
