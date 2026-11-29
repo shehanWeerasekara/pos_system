@@ -13,6 +13,7 @@ import com.shehan.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -36,8 +37,22 @@ public class BranchServiceImpl implements BranchService {
     }
 
     @Override
-    public BranchDto updateBranch(Long id, BranchDto branchDto, User user) {
-        return null;
+    public BranchDto updateBranch(Long id, BranchDto branchDto, User user) throws Exception {
+
+        Branch existing = branchRepository.findById(id).orElseThrow(
+                () -> new Exception("branch not exist")
+        );
+        existing.setName(branchDto.getName());
+        existing.setWorkingDays(branchDto.getWorkingDays());
+        existing.setEmail(branchDto.getEmail());
+        existing.setPhone(branchDto.getPhone());
+        existing.setAddress(branchDto.getAddress());
+        existing.setOpenTime(branchDto.getOpenTime());
+        existing.setCloseTime(branchDto.getCloseTime());
+        existing.setUpdatedAt(LocalDateTime.now());
+
+        Branch updatedBranch = branchRepository.save(existing);
+        return BranchMapper.toDto(updatedBranch);
     }
 
     @Override
