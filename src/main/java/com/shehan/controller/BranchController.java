@@ -2,6 +2,7 @@ package com.shehan.controller;
 
 import com.shehan.exceptions.UserException;
 import com.shehan.payload.dto.BranchDto;
+import com.shehan.payload.response.ApiResponse;
 import com.shehan.service.BranchService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -53,24 +54,15 @@ public class BranchController {
         BranchDto updateBranch = branchService.updateBranch(id, branchDto);
         return ResponseEntity.ok(updateBranch);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse> deleteBranch(
+            @PathVariable
+            Long id
+    ) throws Exception {
+        branchService.deleteBranch(id);
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setMessage("branch deleted successfully");
+        return ResponseEntity.ok(apiResponse);
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
