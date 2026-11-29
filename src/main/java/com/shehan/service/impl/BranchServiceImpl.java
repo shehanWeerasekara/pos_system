@@ -38,7 +38,7 @@ public class BranchServiceImpl implements BranchService {
     }
 
     @Override
-    public BranchDto updateBranch(Long id, BranchDto branchDto, User user) throws Exception {
+    public BranchDto updateBranch(Long id, BranchDto branchDto) throws Exception {
 
         Branch existing = branchRepository.findById(id).orElseThrow(
                 () -> new Exception("branch not exist")

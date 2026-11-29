@@ -42,4 +42,35 @@ public class BranchController {
         List<BranchDto> getAllBranches = branchService.getAllBranchesByStoreId(storeId);
         return ResponseEntity.ok(getAllBranches);
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<BranchDto> updateBranch(
+            @PathVariable
+            Long id,
+            @RequestBody
+            BranchDto branchDto
+    ) throws Exception {
+        BranchDto updateBranch = branchService.updateBranch(id, branchDto);
+        return ResponseEntity.ok(updateBranch);
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
