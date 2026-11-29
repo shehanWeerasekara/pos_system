@@ -12,5 +12,5 @@ public interface BranchService {
     BranchDto updateBranch(Long id, BranchDto branchDto, User user) throws Exception;
     void deleteBranch(Long id) throws Exception;
     List<BranchDto> getAllBranchesByStoreId(Long storeId);
-    BranchDto getBranchById(Long id);
+    BranchDto getBranchById(Long id) throws Exception;
 }

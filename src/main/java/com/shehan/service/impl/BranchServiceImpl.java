@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -58,7 +59,7 @@ public class BranchServiceImpl implements BranchService {
     @Override
     public void deleteBranch(Long id) throws Exception {
         Branch existing = branchRepository.findById(id).orElseThrow(
-                () -> new Exception("branch not found")
+                () -> new Exception("branch not exist")
         );
 
         branchRepository.delete(existing);
@@ -66,11 +67,18 @@ public class BranchServiceImpl implements BranchService {
 
     @Override
     public List<BranchDto> getAllBranchesByStoreId(Long storeId) {
-        return List.of();
+
+        List<Branch> branches = branchRepository.findByStoreId(storeId);
+
+        return branches.stream().map(BranchMapper :: toDto).collect(Collectors.toList());
     }
 
     @Override
-    public BranchDto getBranchById(Long id) {
-        return null;
+    public BranchDto getBranchById(Long id) throws Exception {
+        Branch existing = branchRepository.findById(id).orElseThrow(
+                () -> new Exception("branch not exist")
+        );
+
+        return BranchMapper.toDto(existing)
     }
 }
