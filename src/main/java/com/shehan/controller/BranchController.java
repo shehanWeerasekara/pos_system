@@ -7,6 +7,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/branches")
@@ -28,7 +30,16 @@ public class BranchController {
             @PathVariable
             Long id
     ) throws Exception {
-        BranchDto createdBranch = branchService.getBranchById(id);
-        return ResponseEntity.ok(createdBranch);
+        BranchDto getBranch = branchService.getBranchById(id);
+        return ResponseEntity.ok(getBranch);
+    }
+
+    @GetMapping("/store/{storeId}")
+    public ResponseEntity<List<BranchDto>> getAllBranchesByStoreId(
+            @PathVariable
+            Long storeId
+    ) throws Exception {
+        List<BranchDto> getAllBranches = branchService.getAllBranchesByStoreId(storeId);
+        return ResponseEntity.ok(getAllBranches);
     }
 }
