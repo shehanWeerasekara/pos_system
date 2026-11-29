@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface BranchService {
 
-    BranchDto createBranch(BranchDto branchDto, User user) throws UserException;
+    BranchDto createBranch(BranchDto branchDto) throws UserException;
     BranchDto updateBranch(Long id, BranchDto branchDto, User user) throws Exception;
     void deleteBranch(Long id) throws Exception;
     List<BranchDto> getAllBranchesByStoreId(Long storeId);

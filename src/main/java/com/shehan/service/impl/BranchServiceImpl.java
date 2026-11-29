@@ -26,7 +26,7 @@ public class BranchServiceImpl implements BranchService {
     private UserService userService;
 
     @Override
-    public BranchDto createBranch(BranchDto branchDto, User user) throws UserException {
+    public BranchDto createBranch(BranchDto branchDto) throws UserException {
 
         User currentUser = userService.getCurrentUser();
         Store store = storeRepository.findByStoreAdminId(currentUser.getId());
