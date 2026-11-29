@@ -79,6 +79,6 @@ public class BranchServiceImpl implements BranchService {
                 () -> new Exception("branch not exist")
         );
 
-        return BranchMapper.toDto(existing)
+        return BranchMapper.toDto(existing);
     }
 }
