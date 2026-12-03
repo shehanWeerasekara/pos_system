@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface InventoryService {
 
-    InventoryDto createInventory(InventoryDto inventoryDto);
+    InventoryDto createInventory(InventoryDto inventoryDto) throws Exception;
     InventoryDto updateInventory(InventoryDto inventoryDto);
     void deleteInventory(Long id);
     InventoryDto getInventoryById(Long id);

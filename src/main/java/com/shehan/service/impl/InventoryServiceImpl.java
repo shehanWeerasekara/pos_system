@@ -1,0 +1,65 @@
+package com.shehan.service.impl;
+
+import com.shehan.mapper.InventoryMapper;
+import com.shehan.model.Branch;
+import com.shehan.model.Inventory;
+import com.shehan.model.Product;
+import com.shehan.payload.dto.InventoryDto;
+import com.shehan.repository.BranchRepository;
+import com.shehan.repository.InventoryRepository;
+import com.shehan.repository.ProductRepository;
+import com.shehan.service.InventoryService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class InventoryServiceImpl implements InventoryService {
+
+    private final InventoryRepository inventoryRepository;
+    private final BranchRepository branchRepository;
+    private final ProductRepository productRepository;
+
+    @Override
+    public InventoryDto createInventory(InventoryDto inventoryDto) throws Exception {
+
+        Branch branch = branchRepository.findById(inventoryDto.getBranchId()).orElseThrow(
+                () -> new Exception("branch not exist")
+        );
+
+        Product product = productRepository.findById(inventoryDto.getProductId()).orElseThrow(
+                () -> new Exception("product not exist")
+        );
+
+        Inventory inventory = InventoryMapper.toEntity(inventoryDto, branch, product);
+        Inventory savedInventory = inventoryRepository.save(inventory);
+        return InventoryMapper.toDto(savedInventory);
+    }
+
+    @Override
+    public InventoryDto updateInventory(InventoryDto inventoryDto) {
+        return null;
+    }
+
+    @Override
+    public void deleteInventory(Long id) {
+
+    }
+
+    @Override
+    public InventoryDto getInventoryById(Long id) {
+        return null;
+    }
+
+    @Override
+    public InventoryDto getInventoryByProductIdAndBranchId(Long productId, Long branchId) {
+        return null;
+    }
+
+    @Override
+    public List<InventoryDto> getAllInventoriesByBranchId(Long branchId) {
+        return List.of();
+    }
+}
