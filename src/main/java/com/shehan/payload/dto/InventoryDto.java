@@ -13,6 +13,9 @@ public class InventoryDto {
 
     private BranchDto branch;
 
+    private Long branchId;
+    private Long productId;
+
     private ProductDto product;
 
     private Integer quantity;
