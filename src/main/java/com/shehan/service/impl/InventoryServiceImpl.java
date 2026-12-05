@@ -59,8 +59,12 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     @Override
-    public InventoryDto getInventoryById(Long id) {
-        return null;
+    public InventoryDto getInventoryById(Long id) throws Exception {
+        Inventory inventory = inventoryRepository.findById(id).orElseThrow(
+                () -> new Exception("inventory not exist")
+        );
+
+        return InventoryMapper.toDto(inventory);
     }
 
     @Override
@@ -73,3 +77,23 @@ public class InventoryServiceImpl implements InventoryService {
         return List.of();
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
