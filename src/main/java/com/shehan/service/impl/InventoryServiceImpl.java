@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -76,7 +77,11 @@ public class InventoryServiceImpl implements InventoryService {
 
     @Override
     public List<InventoryDto> getAllInventoriesByBranchId(Long branchId) {
-        return List.of();
+        List<Inventory> inventories = inventoryRepository.findByBranchId(branchId);
+
+        return inventories.stream().map(
+                InventoryMapper :: toDto
+        ).collect(Collectors.toList());
     }
 }
 
