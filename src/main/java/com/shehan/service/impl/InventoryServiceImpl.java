@@ -69,7 +69,9 @@ public class InventoryServiceImpl implements InventoryService {
 
     @Override
     public InventoryDto getInventoryByProductIdAndBranchId(Long productId, Long branchId) {
-        return null;
+        Inventory inventory = inventoryRepository.findByProductIdAndBranchId(productId, branchId);
+
+        return InventoryMapper.toDto(inventory);
     }
 
     @Override
