@@ -39,8 +39,14 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     @Override
-    public InventoryDto updateInventory(InventoryDto inventoryDto) {
-        return null;
+    public InventoryDto updateInventory(Long id, InventoryDto inventoryDto) throws Exception {
+        Inventory inventory = inventoryRepository.findById(id).orElseThrow(
+                () -> new Exception("inventory not exist")
+        );
+
+        inventory.setQuantity(inventoryDto.getQuantity());
+        Inventory updateInventory = inventoryRepository.save(inventory);
+        return InventoryMapper.toDto(updateInventory);
     }
 
     @Override
