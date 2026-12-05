@@ -50,8 +50,12 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     @Override
-    public void deleteInventory(Long id) {
+    public void deleteInventory(Long id) throws Exception {
+        Inventory inventory = inventoryRepository.findById(id).orElseThrow(
+                () -> new Exception("inventory not exist")
+        );
 
+        inventoryRepository.delete(inventory);
     }
 
     @Override
