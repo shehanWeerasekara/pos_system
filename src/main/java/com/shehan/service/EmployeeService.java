@@ -1,0 +1,17 @@
+package com.shehan.service;
+
+import com.shehan.domain.UserRole;
+import com.shehan.model.User;
+import com.shehan.payload.dto.UserDto;
+
+import java.util.List;
+
+public interface EmployeeService {
+
+    UserDto createStoreEmployee(UserDto employee, Long storeId) throws Exception;
+    UserDto createBranchEmployee(UserDto employee, Long branchId) throws Exception;
+    User updateEmployee(Long employeeId, User employeeDetails);
+    void deleteEmployee(Long employeeId);
+    List<User> findStoreEmployees(Long storeId, UserRole role);
+    List<User> findBranchEmployees(Long branchId, UserRole role);
+}
