@@ -48,6 +48,16 @@ public class InventoryController {
         return ResponseEntity.ok(apiResponse);
     }
 
+    @GetMapping("/branch/{branchId}/product/{productId}")
+    public ResponseEntity<InventoryDto> getInventoryByProductIdAndBranchId(
+            @PathVariable
+            Long productId,
+            @PathVariable
+            Long branchId
+    ) {
+        return ResponseEntity.ok(inventoryService.getInventoryByProductIdAndBranchId(productId, branchId));
+    }
+
     @GetMapping("/banch/{branchId}")
     public ResponseEntity<List<InventoryDto>> getInventoryByBranch(
             @PathVariable
@@ -56,19 +66,6 @@ public class InventoryController {
         return ResponseEntity.ok(inventoryService.getAllInventoriesByBranchId(branchId));
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
