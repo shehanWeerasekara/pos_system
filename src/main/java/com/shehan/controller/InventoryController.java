@@ -8,6 +8,8 @@ import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/inventories")
@@ -44,6 +46,14 @@ public class InventoryController {
         apiResponse.setMessage("Inventory deleted successfully");
 
         return ResponseEntity.ok(apiResponse);
+    }
+
+    @GetMapping("/banch/{branchId}")
+    public ResponseEntity<List<InventoryDto>> getInventoryByBranch(
+            @PathVariable
+            Long branchId
+    ) {
+        return ResponseEntity.ok(inventoryService.getAllInventoriesByBranchId(branchId));
     }
 }
 
