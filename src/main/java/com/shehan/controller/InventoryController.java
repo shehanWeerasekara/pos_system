@@ -66,13 +66,3 @@ public class InventoryController {
         return ResponseEntity.ok(inventoryService.getAllInventoriesByBranchId(branchId));
     }
 }
-
-
-
-
-
-
-
-
-
-
