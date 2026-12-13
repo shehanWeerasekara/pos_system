@@ -99,6 +99,12 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public void deleteEmployee(Long employeeId) {
 
+       User employee = userRepository.findById(employeeId).orElseThrow(
+                () -> new RuntimeException("Employee not found")
+        );
+
+        userRepository.delete(employee);
+
     }
 
     @Override
