@@ -77,8 +77,23 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public User updateEmployee(Long employeeId, User employeeDetails) {
-        return null;
+    public User updateEmployee(Long employeeId, UserDto employeeDetails) throws Exception {
+
+        User existingEmployee = userRepository.findById(employeeId).orElseThrow(
+                () -> new Exception("Employee not found")
+        );
+
+        Branch branch = branchRepository.findById(employeeDetails.getBranchId()).orElseThrow(
+                () -> new Exception("Branch not found")
+        );
+
+        existingEmployee.setEmail(employeeDetails.getEmail());
+        existingEmployee.setFullName(employeeDetails.getFullName());
+        existingEmployee.setPassword(employeeDetails.getPassword());
+        existingEmployee.setRole(employeeDetails.getRole());
+        existingEmployee.setBranch(branch);
+
+        return userRepository.save(existingEmployee);
     }
 
     @Override
