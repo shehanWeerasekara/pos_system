@@ -1,5 +1,6 @@
 package com.shehan.controller;
 
+import com.shehan.model.User;
 import com.shehan.payload.dto.UserDto;
 import com.shehan.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
@@ -32,6 +33,17 @@ public class EmployeeController {
             UserDto userDto
     ) throws Exception {
         UserDto employee = employeeService.createBranchEmployee(userDto, branchId);
+        return ResponseEntity.ok(employee);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<User> updateEmployee(
+            @PathVariable
+            Long id,
+            @RequestBody
+            UserDto userDto
+    ) throws Exception {
+        User employee = employeeService.updateEmployee(id, userDto);
         return ResponseEntity.ok(employee);
     }
 }
