@@ -66,25 +66,21 @@ public class EmployeeController {
     public ResponseEntity<List<User>> storeEmployee(
             @PathVariable
             Long id,
-            @RequestBody(required = false)
+            @RequestParam(required = false)
             UserRole userRole
     ) throws Exception {
         List<User> employee = employeeService.findStoreEmployees(id, userRole);
         return ResponseEntity.ok(employee);
     }
+
+    @GetMapping("/branch/{id}")
+    public ResponseEntity<List<User>> branchEmployee(
+            @PathVariable
+            Long id,
+            @RequestParam(required = false)
+            UserRole userRole
+    ) throws Exception {
+        List<User> employee = employeeService.findBranchEmployees(id, userRole);
+        return ResponseEntity.ok(employee);
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
