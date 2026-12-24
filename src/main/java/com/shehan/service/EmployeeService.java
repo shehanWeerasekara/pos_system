@@ -13,5 +13,5 @@ public interface EmployeeService {
     User updateEmployee(Long employeeId, UserDto employeeDetails) throws Exception;
     void deleteEmployee(Long employeeId);
     List<User> findStoreEmployees(Long storeId, UserRole role) throws Exception;
-    List<User> findBranchEmployees(Long branchId, UserRole role);
+    List<User> findBranchEmployees(Long branchId, UserRole role) throws Exception;
 }
