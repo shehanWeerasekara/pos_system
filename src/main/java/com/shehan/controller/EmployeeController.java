@@ -1,5 +1,6 @@
 package com.shehan.controller;
 
+import com.shehan.domain.UserRole;
 import com.shehan.model.User;
 import com.shehan.payload.dto.UserDto;
 import com.shehan.payload.response.ApiResponse;
@@ -7,6 +8,8 @@ import com.shehan.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -57,6 +60,17 @@ public class EmployeeController {
         ApiResponse apiResponse = new ApiResponse();
         apiResponse.setMessage("Employee deleted successfully");
         return ResponseEntity.ok(apiResponse);
+    }
+
+    @GetMapping("/store/{id}")
+    public ResponseEntity<List<User>> storeEmployee(
+            @PathVariable
+            Long id,
+            @RequestBody(required = false)
+            UserRole userRole
+    ) throws Exception {
+        List<User> employee = employeeService.findStoreEmployees(id, userRole);
+        return ResponseEntity.ok(employee);
     }
 }
 
