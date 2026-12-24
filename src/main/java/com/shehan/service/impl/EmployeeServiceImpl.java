@@ -109,7 +109,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public List<User> findStoreEmployees(Long storeId, UserRole role) throws Exception {
+    public List<UserDto> findStoreEmployees(Long storeId, UserRole role) throws Exception {
 
         Store store = storeRepository.findById(storeId).orElseThrow(
                 () -> new Exception("Store not found")
@@ -117,11 +117,11 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         return userRepository.findByStore(store).stream().filter(
                 user -> role == null || user.getRole() == role
-        ).collect(Collectors.toList());
+        ).map(UserMapper :: toDto).collect(Collectors.toList());
     }
 
     @Override
-    public List<User> findBranchEmployees(Long branchId, UserRole role) throws Exception {
+    public List<UserDto> findBranchEmployees(Long branchId, UserRole role) throws Exception {
 
         Branch branch = branchRepository.findById(branchId).orElseThrow(
                 () -> new Exception("Branch not found")
@@ -130,6 +130,6 @@ public class EmployeeServiceImpl implements EmployeeService {
         return userRepository.findByBranchId(branchId)
                 .stream().filter(
                         user -> role == null || user.getRole() == role
-                ).collect(Collectors.toList());
+                ).map(UserMapper :: toDto).collect(Collectors.toList());
     }
 }
