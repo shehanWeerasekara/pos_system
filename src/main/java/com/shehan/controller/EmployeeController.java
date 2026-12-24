@@ -2,6 +2,7 @@ package com.shehan.controller;
 
 import com.shehan.model.User;
 import com.shehan.payload.dto.UserDto;
+import com.shehan.payload.response.ApiResponse;
 import com.shehan.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -45,6 +46,17 @@ public class EmployeeController {
     ) throws Exception {
         User employee = employeeService.updateEmployee(id, userDto);
         return ResponseEntity.ok(employee);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse> deleteEmployee(
+            @PathVariable
+            Long id
+    ) {
+        employeeService.deleteEmployee(id);
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setMessage("Employee deleted successfully");
+        return ResponseEntity.ok(apiResponse);
     }
 }
 
