@@ -108,8 +108,13 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public List<User> findStoreEmployees(Long storeId, UserRole role) {
-        return List.of();
+    public List<User> findStoreEmployees(Long storeId, UserRole role) throws Exception {
+
+        Store store = storeRepository.findById(storeId).orElseThrow(
+                () -> new Exception("Store not found")
+        );
+
+        return userRepository.findByStore(store);
     }
 
     @Override
@@ -117,3 +122,27 @@ public class EmployeeServiceImpl implements EmployeeService {
         return List.of();
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
