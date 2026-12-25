@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -76,8 +77,23 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    public List<OrderDto> getOrdersByBranch(Long branchId, Long customerId, Long cashierId, PaymentType paymentType, OrderStatus status) {
-        return List.of();
+    public List<OrderDto> getOrdersByBranch(
+            Long branchId,
+            Long customerId,
+            Long cashierId,
+            PaymentType paymentType,
+            OrderStatus status
+    ) {
+        return orderRepository.findByBranchId(branchId).stream()
+                .filter(order -> customerId == null ||
+                        order.getCustomer() != null &&
+                        order.getCustomer().getId().equals(cashierId))
+                .filter(order -> cashierId == null ||
+                        order.getCashier() != null &&
+                        order.getCashier().getId().equals(cashierId))
+                .filter(order -> paymentType == null ||
+                        order.getPaymentType() == paymentType)
+                .map(OrderMapper :: toDto).collect(Collectors.toList());
     }
 
     @Override
