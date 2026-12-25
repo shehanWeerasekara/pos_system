@@ -103,8 +103,11 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    public void deleteOrder(Long id) {
-
+    public void deleteOrder(Long id) throws Exception {
+        Order order = orderRepository.findById(id).orElseThrow(
+                () -> new Exception("order not found with id "+id)
+        );
+        orderRepository.delete(order);
     }
 
     @Override

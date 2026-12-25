@@ -19,7 +19,7 @@ public interface OrderService {
             OrderStatus status
     );
     List<OrderDto> getOrderByCashier(Long cashierId);
-    void deleteOrder(Long id);
+    void deleteOrder(Long id) throws Exception;
     List<OrderDto> getTodayOrdersByBranch(Long branchId);
     List<OrderDto> getOrdersByCustomerId(Long customerId);
     List<OrderDto> getTop5OrdersByBranchId(Long branchId);
