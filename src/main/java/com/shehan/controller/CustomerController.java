@@ -7,6 +7,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/customers")
@@ -41,6 +43,18 @@ public class CustomerController {
         ApiResponse apiResponse = new ApiResponse();
         apiResponse.setMessage("Customer deleted successfully");
         return ResponseEntity.ok(apiResponse);
+    }
+
+    @GetMapping()
+    public ResponseEntity<List<Customer>> getAll() {
+        return ResponseEntity.ok(customerService.getAllCustomers());
+    }
+
+    public ResponseEntity<List<Customer>> search(
+            @RequestParam
+            String keyword
+    ) {
+        return ResponseEntity.ok(customerService.searchCustomers(keyword));
     }
 }
 
