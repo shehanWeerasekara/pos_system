@@ -98,7 +98,8 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<OrderDto> getOrderByCashier(Long cashierId) {
-        return List.of();
+        return orderRepository.findByCashierId(cashierId).stream()
+                .map(OrderMapper :: toDto).collect(Collectors.toList());
     }
 
     @Override
