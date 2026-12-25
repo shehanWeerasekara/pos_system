@@ -34,8 +34,13 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public void deleteCustomer(Long id) {
+    public void deleteCustomer(Long id) throws Exception {
 
+        Customer customerDelete = customerRepository.findById(id).orElseThrow(
+                () -> new Exception("Customer not found with id: " + id)
+        );
+
+        customerRepository.delete(customerDelete);
     }
 
     @Override

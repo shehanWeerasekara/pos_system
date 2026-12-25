@@ -8,7 +8,7 @@ public interface CustomerService {
 
     Customer createCustomer(Customer customer);
     Customer updateCustomer(Long id, Customer customer) throws Exception;
-    void deleteCustomer(Long id);
+    void deleteCustomer(Long id) throws Exception;
     Customer getCustomer(Long id);
     List<Customer> getAllCustomers();
     List<Customer> searchCustomers(String keyword);
