@@ -133,6 +133,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<OrderDto> getTop5OrdersByBranchId(Long branchId) {
-        return List.of();
+        return orderRepository.findTop5ByBranchIdOrderByCreatedAtDesc(branchId)
+                .stream().map(OrderMapper :: toDto).collect(Collectors.toList());
     }
 }
