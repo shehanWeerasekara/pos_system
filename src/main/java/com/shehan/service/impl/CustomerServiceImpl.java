@@ -52,11 +52,11 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     public List<Customer> getAllCustomers() {
-        return List.of();
+        return customerRepository.findAll();
     }
 
     @Override
     public List<Customer> searchCustomers(String keyword) {
-        return List.of();
+        return customerRepository.findByFullNameContainingIgnoreCaseOrEmailContainingIgnoreCase(keyword, keyword);
     }
 }
