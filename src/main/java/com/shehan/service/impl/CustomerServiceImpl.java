@@ -44,8 +44,10 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public Customer getCustomer(Long id) {
-        return null;
+    public Customer getCustomer(Long id) throws Exception {
+        return customerRepository.findById(id).orElseThrow(
+                () -> new Exception("Customer not found with id: " + id)
+        );
     }
 
     @Override
