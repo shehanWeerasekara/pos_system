@@ -1,0 +1,103 @@
+package com.shehan.service.impl;
+
+import com.shehan.domain.OrderStatus;
+import com.shehan.domain.PaymentType;
+import com.shehan.exceptions.UserException;
+import com.shehan.mapper.OrderMapper;
+import com.shehan.model.*;
+import com.shehan.payload.dto.OrderDto;
+import com.shehan.repository.OrderRepository;
+import com.shehan.repository.ProductRepository;
+import com.shehan.service.OrderService;
+import com.shehan.service.UserService;
+import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class OrderServiceImpl implements OrderService {
+
+    private final UserService userService;
+    private final ProductRepository productRepository;
+    private final OrderRepository orderRepository;
+
+    @Override
+    public OrderDto createOrder(OrderDto orderDto) throws Exception {
+
+        User cashier = userService.getCurrentUser();
+
+        Branch branch = cashier.getBranch();
+        if (branch == null) {
+            throw new Exception("Cashier does not belong to any branch");
+        }
+
+        Order order = Order.builder()
+                .branch(branch)
+                .cashier(cashier)
+                .customer(orderDto.getCustomer())
+                .paymentType(orderDto.getPaymentType())
+                .build();
+
+        List<OrderItem> orderItems = orderDto.getItems().stream().map(
+                itemDto -> {
+                    Product product = productRepository.findById(itemDto.getProductId()).orElseThrow(
+                            () -> new EntityNotFoundException("product not found")
+                    );
+
+                    return OrderItem.builder()
+                            .product(product)
+                            .quantity(itemDto.getQuantity())
+                            .price(product.getSellingPrice() * itemDto.getQuantity())
+                            .order(order)
+                            .build();
+                }
+        ).toList();
+
+        double total = orderItems.stream().mapToDouble(
+                OrderItem::getPrice
+        ).sum();
+        order.setTotalAmount(total);
+        order.setItems(orderItems);
+
+        Order savedOrder = orderRepository.save(order);
+        return OrderMapper.toDto(savedOrder);
+    }
+
+    @Override
+    public OrderDto getOrderById(Long id) {
+        return null;
+    }
+
+    @Override
+    public List<OrderDto> getOrdersByBranch(Long branchId, Long customerId, Long cashierId, PaymentType paymentType, OrderStatus status) {
+        return List.of();
+    }
+
+    @Override
+    public List<OrderDto> getOrderByCashier(Long cashierId) {
+        return List.of();
+    }
+
+    @Override
+    public void deleteOrder(Long id) {
+
+    }
+
+    @Override
+    public List<OrderDto> getTodayOrdersByBranch(Long branchId) {
+        return List.of();
+    }
+
+    @Override
+    public List<OrderDto> getOrdersByCustomerId(Long customerId) {
+        return List.of();
+    }
+
+    @Override
+    public List<OrderDto> getTop5OrdersByBranchId(Long branchId) {
+        return List.of();
+    }
+}
