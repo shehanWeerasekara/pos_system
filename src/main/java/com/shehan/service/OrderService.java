@@ -1,0 +1,25 @@
+package com.shehan.service;
+
+import com.shehan.domain.OrderStatus;
+import com.shehan.domain.PaymentType;
+import com.shehan.payload.dto.OrderDto;
+
+import java.util.List;
+
+public interface OrderService {
+
+    OrderDto createOrder(OrderDto orderDto);
+    OrderDto getOrderById(Long id);
+    List<OrderDto> getOrdersByBranch(
+            Long branchId,
+            Long customerId,
+            Long cashierId,
+            PaymentType paymentType,
+            OrderStatus status
+    );
+    List<OrderDto> getOrderByCashier(Long cashierId);
+    void deleteOrder(Long id);
+    List<OrderDto> getTodayOrdersByBranch(Long branchId);
+    List<OrderDto> getOrdersByCustomerId(Long customerId);
+    List<OrderDto> getTop5OrdersByBranchId(Long branchId);
+}
