@@ -67,8 +67,12 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    public OrderDto getOrderById(Long id) {
-        return null;
+    public OrderDto getOrderById(Long id) throws Exception {
+        return orderRepository.findById(id)
+                .map(OrderMapper :: toDto)
+                .orElseThrow(
+                        () -> new Exception("order not found with id "+id)
+                );
     }
 
     @Override
