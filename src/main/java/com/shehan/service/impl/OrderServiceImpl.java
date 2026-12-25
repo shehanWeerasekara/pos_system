@@ -128,7 +128,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<OrderDto> getOrdersByCustomerId(Long customerId) {
-        return List.of();
+        return orderRepository.findByCustomerId(customerId).stream().map(OrderMapper :: toDto).collect(Collectors.toList());
     }
 
     @Override
