@@ -14,6 +14,8 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -112,7 +114,16 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<OrderDto> getTodayOrdersByBranch(Long branchId) {
-        return List.of();
+
+        LocalDate today = LocalDate.now();
+        LocalDateTime start = today.atStartOfDay();
+        LocalDateTime end = today.plusDays(1).atStartOfDay();
+
+        return orderRepository.findByBranchIdAndCreatedAtBetween(
+                branchId,
+                start,
+                end
+        ).stream().map(OrderMapper :: toDto).collect(Collectors.toList());
     }
 
     @Override
