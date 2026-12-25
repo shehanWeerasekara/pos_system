@@ -1,6 +1,7 @@
 package com.shehan.controller;
 
 import com.shehan.model.Customer;
+import com.shehan.payload.response.ApiResponse;
 import com.shehan.service.CustomerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -29,6 +30,17 @@ public class CustomerController {
             Customer customer
     ) throws Exception {
         return ResponseEntity.ok(customerService.updateCustomer(id, customer));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse> delete(
+            @PathVariable
+            Long id
+    ) throws Exception {
+        customerService.deleteCustomer(id);
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setMessage("Customer deleted successfully");
+        return ResponseEntity.ok(apiResponse);
     }
 }
 
