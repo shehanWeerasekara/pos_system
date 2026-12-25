@@ -57,20 +57,3 @@ public class CustomerController {
         return ResponseEntity.ok(customerService.searchCustomers(keyword));
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
