@@ -50,6 +50,14 @@ public class OrderController {
                 branchId, customerId, cashierId, paymentType, orderStatus
         ));
     }
+
+    @GetMapping("/cashier/{id}")
+    public ResponseEntity<List<OrderDto>> getOrderByCashier(
+            @PathVariable
+            Long id
+    ) {
+        return ResponseEntity.ok(orderService.getOrderByCashier(id));
+    }
 }
 
 
