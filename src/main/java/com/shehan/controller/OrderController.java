@@ -1,10 +1,14 @@
 package com.shehan.controller;
 
+import com.shehan.domain.OrderStatus;
+import com.shehan.domain.PaymentType;
 import com.shehan.payload.dto.OrderDto;
 import com.shehan.service.OrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/orders")
@@ -29,6 +33,23 @@ public class OrderController {
         return ResponseEntity.ok(orderService.getOrderById(id));
     }
 
+    @GetMapping("/branch/{branchId}")
+    public ResponseEntity<List<OrderDto>> getOrderByBranch(
+            @PathVariable
+            Long branchId,
+            @RequestParam(required = false)
+            Long customerId,
+            @RequestParam(required = false)
+            Long cashierId,
+            @RequestParam(required = false)
+            PaymentType paymentType,
+            @RequestParam(required = false)
+            OrderStatus orderStatus
+    ) {
+        return ResponseEntity.ok(orderService.getOrdersByBranch(
+                branchId, customerId, cashierId, paymentType, orderStatus
+        ));
+    }
 }
 
 
