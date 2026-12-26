@@ -66,6 +66,14 @@ public class OrderController {
     ) {
         return ResponseEntity.ok(orderService.getTodayOrdersByBranch(id));
     }
+
+    @GetMapping("/customer/{id}")
+    public ResponseEntity<List<OrderDto>> getCustomerOrder(
+            @PathVariable
+            Long id
+    ) {
+        return ResponseEntity.ok(orderService.getOrdersByCustomerId(id));
+    }
 }
 
 
