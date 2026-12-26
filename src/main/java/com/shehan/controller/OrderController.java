@@ -74,26 +74,12 @@ public class OrderController {
     ) {
         return ResponseEntity.ok(orderService.getOrdersByCustomerId(id));
     }
+
+    @GetMapping("/recent/{branchId}")
+    public ResponseEntity<List<OrderDto>> getRecentOrder(
+            @PathVariable
+            Long branchId
+    ) {
+        return ResponseEntity.ok(orderService.getTop5RecentOrdersByBranchId(branchId));
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

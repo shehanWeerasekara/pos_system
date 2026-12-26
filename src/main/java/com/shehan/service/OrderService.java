@@ -22,5 +22,5 @@ public interface OrderService {
     void deleteOrder(Long id) throws Exception;
     List<OrderDto> getTodayOrdersByBranch(Long branchId);
     List<OrderDto> getOrdersByCustomerId(Long customerId);
-    List<OrderDto> getTop5OrdersByBranchId(Long branchId);
+    List<OrderDto> getTop5RecentOrdersByBranchId(Long branchId);
 }
