@@ -6,6 +6,7 @@ import com.shehan.exceptions.UserException;
 import com.shehan.mapper.OrderMapper;
 import com.shehan.model.*;
 import com.shehan.payload.dto.OrderDto;
+import com.shehan.repository.OrderItemRepository;
 import com.shehan.repository.OrderRepository;
 import com.shehan.repository.ProductRepository;
 import com.shehan.service.OrderService;
@@ -26,6 +27,7 @@ public class OrderServiceImpl implements OrderService {
     private final UserService userService;
     private final ProductRepository productRepository;
     private final OrderRepository orderRepository;
+    private final OrderItemRepository orderItemRepository;
 
     @Override
     public OrderDto createOrder(OrderDto orderDto) throws Exception {
@@ -132,7 +134,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    public List<OrderDto> getTop5OrdersByBranchId(Long branchId) {
+    public List<OrderDto> getTop5RecentOrdersByBranchId(Long branchId) {
         return orderRepository.findTop5ByBranchIdOrderByCreatedAtDesc(branchId)
                 .stream().map(OrderMapper :: toDto).collect(Collectors.toList());
     }
