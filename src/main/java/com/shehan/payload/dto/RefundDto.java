@@ -24,8 +24,10 @@ public class RefundDto {
     private Long shiftReportId;
 
     private UserDto cashier;
+    private String cashierName;
 
     private BranchDto branch;
+    private Long branchId;
 
     private PaymentType paymentType;
 
