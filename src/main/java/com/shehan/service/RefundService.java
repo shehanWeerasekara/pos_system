@@ -11,8 +11,8 @@ public interface RefundService {
 
     RefundDto createRefund(RefundDto refund) throws Exception;
     List<RefundDto> getAllRefunds();
-    RefundDto getRefundByCashier(Long cashierId);
-    RefundDto getRefundByShiftReport(Long shiftReportId);
+    List<RefundDto> getRefundByCashier(Long cashierId);
+    List<RefundDto> getRefundByShiftReport(Long shiftReportId);
     List<RefundDto> getRefundByCashierAndDateRange(
             Long cashierId,
             LocalDateTime startData,

@@ -58,13 +58,17 @@ public class RefundServiceImpl implements RefundService {
     }
 
     @Override
-    public RefundDto getRefundByCashier(Long cashierId) {
-        return null;
+    public List<RefundDto> getRefundByCashier(Long cashierId) {
+        return refundRepository.findByCashierId(cashierId).stream()
+                .map(RefundMapper::toDto)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public RefundDto getRefundByShiftReport(Long shiftReportId) {
-        return null;
+    public List<RefundDto> getRefundByShiftReport(Long shiftReportId) {
+        return refundRepository.findByShiftReportId(shiftReportId).stream()
+                .map(RefundMapper::toDto)
+                .collect(Collectors.toList());
     }
 
     @Override
