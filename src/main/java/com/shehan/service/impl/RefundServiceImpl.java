@@ -72,8 +72,14 @@ public class RefundServiceImpl implements RefundService {
     }
 
     @Override
-    public List<RefundDto> getRefundByCashierAndDateRange(Long cashierId, LocalDateTime startData, LocalDateTime endDate) {
-        return List.of();
+    public List<RefundDto> getRefundByCashierAndDateRange(
+            Long cashierId,
+            LocalDateTime startData,
+            LocalDateTime endDate
+    ) {
+        return refundRepository.findByCashierIdAndCreatedAtBetween(cashierId, startData, endDate).stream()
+                .map(RefundMapper::toDto)
+                .collect(Collectors.toList());
     }
 
     @Override
