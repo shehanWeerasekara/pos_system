@@ -84,16 +84,37 @@ public class RefundServiceImpl implements RefundService {
 
     @Override
     public List<RefundDto> getRefundByBranch(Long branchId) {
-        return List.of();
+        return refundRepository.findByBranchId(branchId).stream()
+                .map(RefundMapper::toDto)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public RefundDto getRefundById(Long refundId) {
-        return null;
+    public RefundDto getRefundById(Long refundId) throws Exception {
+        return refundRepository.findById(refundId)
+                .map(RefundMapper::toDto).orElseThrow(
+                        () -> new Exception("Refund not found with id: " + refundId)
+                );
     }
 
     @Override
-    public void deleteRefund(Long refundId) {
-
+    public void deleteRefund(Long refundId) throws Exception {
+        this.getRefundById(refundId);
+        refundRepository.deleteById(refundId);
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

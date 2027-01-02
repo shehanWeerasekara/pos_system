@@ -19,6 +19,6 @@ public interface RefundService {
             LocalDateTime endDate
     );
     List<RefundDto> getRefundByBranch(Long branchId);
-    RefundDto getRefundById(Long refundId);
-    void deleteRefund(Long refundId);
+    RefundDto getRefundById(Long refundId) throws Exception;
+    void deleteRefund(Long refundId) throws Exception;
 }
