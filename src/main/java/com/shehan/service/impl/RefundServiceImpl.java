@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -51,7 +52,9 @@ public class RefundServiceImpl implements RefundService {
 
     @Override
     public List<RefundDto> getAllRefunds() {
-        return List.of();
+        return refundRepository.findAll().stream()
+                .map(RefundMapper::toDto)
+                .collect(Collectors.toList());
     }
 
     @Override
