@@ -1,0 +1,86 @@
+package com.shehan.service.impl;
+
+import com.shehan.exceptions.UserException;
+import com.shehan.mapper.RefundMapper;
+import com.shehan.model.Branch;
+import com.shehan.model.Order;
+import com.shehan.model.Refund;
+import com.shehan.model.User;
+import com.shehan.payload.dto.RefundDto;
+import com.shehan.repository.OrderRepository;
+import com.shehan.repository.RefundRepository;
+import com.shehan.service.RefundService;
+import com.shehan.service.UserService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class RefundServiceImpl implements RefundService {
+
+    private final UserService userService;
+    private final OrderRepository orderRepository;
+    private final RefundRepository refundRepository;
+
+    @Override
+    public RefundDto createRefund(RefundDto refund) throws Exception {
+
+        User cashier = userService.getCurrentUser();
+
+        Order order = orderRepository.findById(refund.getOrderId()).orElseThrow(
+                () -> new Exception("Order not found with id: " + refund.getOrderId())
+        );
+
+        Branch branch = order.getBranch();
+
+        Refund createdRefund = Refund.builder()
+                .order(order)
+                .cashier(cashier)
+                .branch(branch)
+                .reason(refund.getReason())
+                .amount(refund.getAmount())
+                .createdAt(refund.getCreatedAt())
+                .build();
+
+        Refund savedRefund = refundRepository.save(createdRefund);
+        return RefundMapper.toDto(savedRefund);
+    }
+
+    @Override
+    public List<RefundDto> getAllRefunds() {
+        return List.of();
+    }
+
+    @Override
+    public RefundDto getRefundByCashier(Long cashierId) {
+        return null;
+    }
+
+    @Override
+    public RefundDto getRefundByShiftReport(Long shiftReportId) {
+        return null;
+    }
+
+    @Override
+    public List<RefundDto> getRefundByCashierAndDateRange(Long cashierId, LocalDateTime startData, LocalDateTime endDate) {
+        return List.of();
+    }
+
+    @Override
+    public List<RefundDto> getRefundByBranch(Long branchId) {
+        return List.of();
+    }
+
+    @Override
+    public RefundDto getRefundById(Long refundId) {
+        return null;
+    }
+
+    @Override
+    public void deleteRefund(Long refundId) {
+
+    }
+}

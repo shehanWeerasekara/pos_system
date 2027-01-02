@@ -1,5 +1,6 @@
 package com.shehan.service;
 
+import com.shehan.exceptions.UserException;
 import com.shehan.model.Refund;
 import com.shehan.payload.dto.RefundDto;
 
@@ -8,7 +9,7 @@ import java.util.List;
 
 public interface RefundService {
 
-    RefundDto createRefund(Refund refund);
+    RefundDto createRefund(RefundDto refund) throws Exception;
     List<RefundDto> getAllRefunds();
     RefundDto getRefundByCashier(Long cashierId);
     RefundDto getRefundByShiftReport(Long shiftReportId);
